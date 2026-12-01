@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin Buku Tamu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<p id="msg" role="status"></p>
+<form id="login" class="box" hidden>
+  <h1>Masuk Admin</h1>
+  <label>Email<input id="email" type="email" required autocomplete="username"></label>
+  <label>Password<input id="password" type="password" required autocomplete="current-password"></label>
+  <button>Masuk</button>
+</form>
+<main id="dash" hidden>
+  <header><h1>Buku Tamu</h1><span><button id="refresh">Muat ulang</button> <button id="logout">Keluar</button></span></header>
+  <section class="stats">
+    <div>Total ucapan<b id="s-all">–</b></div><div>Hadir<b id="s-yes">–</b></div>
+    <div>Tidak hadir<b id="s-no">–</b></div><div>Masih ragu<b id="s-maybe">–</b></div>
+  </section>
+  <form id="filters">
+    <label>Cari nama<input id="f-name" type="search"></label>
+    <label>Kehadiran<select id="f-att"><option value="">Semua</option><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select></label>
+    <label>Dari tanggal<input id="f-from" type="date"></label>
+    <label>Sampai tanggal<input id="f-to" type="date"></label>
+    <button>Terapkan</button><button type="reset">Reset</button>
+  </form>
+  <table>
+    <thead><tr><th>Nama</th><th>Ucapan</th><th>Kehadiran</th><th>Waktu (WIB)</th><th>Status</th><th>Aksi</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <nav><button id="prev">Sebelumnya</button><span id="page"></span><button id="next">Berikutnya</button></nav>
+</main>
+<dialog id="confirm"><form method="dialog"><p id="confirm-text"></p><button value="no">Batal</button> <button value="yes">Hapus</button></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
